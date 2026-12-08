@@ -307,8 +307,6 @@ class JudgeEvaluator:
         Input: state.dialogue + video_summary
         """
         if not self.judge_llm or not self.video_summary:
-            # Fall back to heuristics - DISABLED for production
-            # return self._heuristic_mainline(state)
             # Default score when LLM unavailable (60% of max)
             return int(self.scoring_scale * 0.6)
         
@@ -333,7 +331,6 @@ class JudgeEvaluator:
         
         except Exception as e:
             print(f"  [Judge] S1 LLM failed: {e}, using default score")
-            # return self._heuristic_mainline(state)  # Heuristic disabled
             # Default score (60% of max)
             return int(self.scoring_scale * 0.6)
     
@@ -509,7 +506,7 @@ Return only a number 0-{self.scoring_scale}.
             print(f"  [Judge] S_informativeness LLM failed: {e}, using heuristic")
             return self._heuristic_informativeness_combined(state, trajectory)
     
-    # ============ Group 3: logic and interactivity (LLM) - deprecated, kept for compatibility ============
+    # ============ Group 3: combined logic and interactivity call (LLM; not called by the search) ============
     
     def score_logic_and_interaction(
         self,
@@ -525,8 +522,6 @@ Return only a number 0-{self.scoring_scale}.
         Input: state.dialogue + trajectory (jump information) + is_from_root
         """
         if not self.judge_llm:
-            # Fall back to heuristics - DISABLED for production
-            # return self._heuristic_logic_interaction(state, is_from_root)
             # Default scores (60% of max)
             default_score = int(self.scoring_scale * 0.6)
             return {'S2_coherence': default_score, 'S3_interactivity': default_score}
@@ -553,7 +548,6 @@ Return only a number 0-{self.scoring_scale}.
         
         except Exception as e:
             print(f"  [Judge] S2/S3 LLM failed: {e}, using default scores")
-            # return self._heuristic_logic_interaction(state, is_from_root)  # Heuristic disabled
             # Default scores (60% of max)
             default_score = int(self.scoring_scale * 0.6)
             return {'S2_coherence': default_score, 'S3_interactivity': default_score}
@@ -680,8 +674,6 @@ Return JSON: {{"S2_coherence": X, "S3_interactivity": Y}}
         S9 is merged into a single LLM call.
         """
         if not self.judge_llm:
-            # Fall back to heuristics - DISABLED for production
-            # return self._heuristic_dialogue_quality(state, trajectory)
             default_score = int(self.scoring_scale * 0.6)
             return {
                 'S4_naturalness': default_score,
@@ -720,7 +712,6 @@ Return JSON: {{"S2_coherence": X, "S3_interactivity": Y}}
         
         except Exception as e:
             print(f"  [Judge] S4-S9 LLM failed: {e}, using default scores")
-            # return self._heuristic_dialogue_quality(state, trajectory)  # Heuristic disabled
             default_score = int(self.scoring_scale * 0.6)
             return {
                 'S4_naturalness': default_score,

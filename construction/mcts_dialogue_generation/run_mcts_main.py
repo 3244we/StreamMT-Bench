@@ -1,5 +1,5 @@
 """
-MCTS dialogue generation entry point (V2).
+MCTS dialogue generation entry point.
 
 Runs the full MCTS search using the mcts_tree_v2 architecture.
 """
@@ -160,7 +160,7 @@ def extract_best_dialogue(log_dir: Path, output_dir: Path, video_id: str) -> dic
 
 def parse_args():
     """Parse command-line arguments."""
-    parser = argparse.ArgumentParser(description="MCTS dialogue generation (V2)")
+    parser = argparse.ArgumentParser(description="MCTS dialogue generation")
     
     # Data paths
     parser.add_argument("--data_dir", type=str, required=True,
@@ -270,7 +270,7 @@ def main():
         args.video_id = extract_video_id(args.data_dir)
     
     print("="*80)
-    print("MCTS Dialogue Generation (V2)")
+    print("MCTS Dialogue Generation")
     print("="*80)
     print(f"Video ID: {args.video_id}")
     print(f"Data Dir: {args.data_dir}")

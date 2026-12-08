@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 """
-Segment-level multimodal video descriptions (V2).
+Segment-level multimodal video descriptions.
 
 The video is cut into short clips that follow the ASR speech segments (a
 sliding window over the speech timeline, see ``create_video_segments``). For
@@ -508,7 +508,7 @@ def main():
         output_path = args.output
 
     print("=" * 70)
-    print("Multimodal video description (V2)")
+    print("Multimodal video description")
     print("=" * 70)
     print(f"Model: {model_name}")
     print(f"Video: {video_path}")

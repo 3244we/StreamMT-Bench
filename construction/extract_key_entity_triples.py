@@ -1385,7 +1385,7 @@ Answer ONLY with JSON:
                 for mention, count in mentions_freq.items():
                     bank[old_canonical]["mentions"][mention] = bank[old_canonical]["mentions"].get(mention, 0) + count
             else:
-                # Old format: needs conversion (backward compatibility)
+                # List format: convert to a frequency dict
                 old_mentions_list = bank[old_canonical]["mentions"]
                 new_freq_dict = {m: 1 for m in old_mentions_list}
                 for mention, count in mentions_freq.items():
@@ -2022,49 +2022,6 @@ def extract_event_triples(event: Dict[str, Any],
             "triples": triples,
         })
         print(f"  💾 Fine-grained stage done")
-    
-    # # 2. Paragraph-level extraction (commented out; paragraph level is not used)
-    # if not skip_para and len(paragraph_chunks) > 0:
-    #     print(f"  → Paragraph-level extraction: {len(paragraph_chunks)} paragraphs")
-    #     para_start = time.time()
-    #     for idx, chunk in enumerate(paragraph_chunks):
-    #         if idx < start_para_idx:
-    #             continue
-    #         chunk_id = f"paragraph_{idx:03d}"
-    #         chunk_triples = extract_triples(
-    #             chunk,
-    #             PARAGRAPH_PROMPT,
-    #             "paragraph",
-    #             key_entities,
-    #             event_meta,
-    #             chunk_id,
-    #             extract_model,
-    #             extract_tokenizer,
-    #             max_new_tokens,
-    #             debug_dir=debug_dir,
-    #         )
-    #         triples.extend(chunk_triples)
-    #         
-    #         # Save progress after each paragraph
-    #         if progress_callback:
-    #             progress_callback({
-    #                 "event_id": event["event_id"],
-    #                 "stage": "paragraph",
-    #                 "para_progress": idx + 1,
-    #                 "triples": triples,
-    #             })
-    #     
-    #     para_time = time.time() - para_start
-    #     print(f"    Paragraph-level triples: +{len([t for t in triples if t.get('level')=='paragraph'])}, time: {para_time:.1f}s")
-    # 
-    # # Save progress after the paragraph level
-    # if progress_callback and not skip_para:
-    #     progress_callback({
-    #         "event_id": event["event_id"],
-    #         "stage": "event",
-    #         "triples": triples,
-    #     })
-    #     print(f"  💾 Paragraph-level stage done")
     
     # 3. Event-level extraction
     if not skip_event and global_chunk:
@@ -2917,14 +2874,7 @@ def main():
         
         # If there are triples, disambiguate them
         if event_payload["triples"]:
-            # Load the disambiguation model
             # The disambiguation model is preloaded once (no per-call reload)
-            # print(f"  ⟳ Loading disambiguation model: {args.disamb_model}")
-            # print(f"  ℹ️  Matching against {len(entity_bank)} existing entities and {len(relation_bank)} existing relations")
-            # load_start = time.time()
-            # disamb_tokenizer, disamb_model = load_model(args.disamb_model)
-            # load_time = time.time() - load_start
-            # print(f"  ✓ Disambiguation model loaded in {load_time:.1f}s")
             print(f"  ℹ️  Using the preloaded disambiguation model ({len(entity_bank)} entities, {len(relation_bank)} relations)")
             
             # Disambiguation (using the summary entity bank as the base + cache acceleration)
@@ -2943,15 +2893,6 @@ def main():
             # Mark as disambiguated
             for triple in event_payload.get("triples", []):
                 triple["is_disambiguated"] = True
-            
-            # Commented out: the disambiguation model is preloaded and released once at the end
-            # print(f"  ⟳ Releasing disambiguation model...")
-            # import gc
-            # del disamb_model
-            # del disamb_tokenizer
-            # torch.cuda.empty_cache()
-            # gc.collect()
-            # print(f"  ✓ Disambiguation model released")
         
         events_payload.append(event_payload)
         processed_event_ids.append(event["event_id"])

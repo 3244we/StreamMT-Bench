@@ -283,14 +283,6 @@ S4. **Naturalness** (Regular Item ×1): Natural language flow
             
             user_prompt_parts.append("")
 
-        # 7.6 High-importance unvisited events (exploration guidance) -- disabled to avoid being too forced
-        # if high_importance_unvisited_events:
-        #     user_prompt_parts.append("\u3010Critical Unvisited Events\u3011(Mainline Coverage)")
-        #     user_prompt_parts.append("The following important events have NOT been visited yet. JUMPing to them can improve mainline coverage (S1):")
-        #     for evt in high_importance_unvisited_events[:5]:
-        #         user_prompt_parts.append(f"- Event {evt['event_id']} [importance={evt['importance']:.2f}]: {evt['title']}")
-        #     user_prompt_parts.append("")
-
         
         # 8. Information delta
         user_prompt_parts.append("\u3010Information Delta\u3011")

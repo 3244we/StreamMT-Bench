@@ -243,25 +243,6 @@ class RolloutSimulator:
             # 4. Check whether backtracking is possible (needs at least 2 nodes: the current node and a parent to return to)
             can_backtrack = len(state.forward_stack) > 1
             
-            # 5. Get high-importance unvisited events (currently disabled)
-            # visited_event_ids = {node.event_id for node in state.forward_stack}
-            # high_importance_unvisited = []
-            
-            # # Iterate over all events to find high-importance events not on the path
-            # for eid, event in self.graph.events.items():
-            #     if eid not in visited_event_ids:
-            #         importance = getattr(event, 'importance_score', 0.5)
-            #         if importance >= 0.7:  # High-importance threshold
-            #             high_importance_unvisited.append({
-            #                 'event_id': eid,
-            #                 'title': event.title,
-            #                 'importance': importance,
-            #                 'time': event.start
-            #             })
-            
-            # # Sort by importance in descending order
-            # high_importance_unvisited.sort(key=lambda x: x['importance'], reverse=True)
-            
             return {
                 "state": state,
                 "subgraph": subgraph,
@@ -269,7 +250,6 @@ class RolloutSimulator:
                 "move_candidates": move_candidates,
                 "jump_candidates": jump_candidates,
                 "can_backtrack": can_backtrack
-                # "high_importance_unvisited_events": high_importance_unvisited[:10]  # Limit the number shown
             }
             
         except Exception as e:

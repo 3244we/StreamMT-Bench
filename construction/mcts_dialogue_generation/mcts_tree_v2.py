@@ -1,5 +1,5 @@
 """
-MCTS dialogue generation (refactored version).
+MCTS dialogue generation.
 
 Design overview:
 1. Expansion only enumerates exploration actions (MOVE/JUMP; roots are added separately)
@@ -152,7 +152,7 @@ class MCTSNode:
         
         Args:
             reward: reward value
-            is_root_path: (deprecated) unused under the accumulated-dialogue design
+            is_root_path: unused; kept for interface compatibility
         """
         self.visits += 1
         
@@ -161,14 +161,6 @@ class MCTSNode:
         # 2. every node contributes dialogue via node_dialogue
         # 3. deeper nodes contribute more turns and should not be penalized
         self.total_reward += reward
-        
-        # # Old depth-decay logic (deprecated)
-        # if self.is_root:
-        #     self.total_reward += reward
-        # else:
-        #     decay = 0.95
-        #     decayed_reward = reward * (decay ** self.depth)
-        #     self.total_reward += decayed_reward
     
     def add_child(self, next_state: ExplorationState, action: Action) -> 'MCTSNode':
         """Add a child node."""
@@ -198,7 +190,7 @@ class MCTSNode:
 
 class MCTS:
     """
-    Monte Carlo tree search (refactored).
+    Monte Carlo tree search.
     
     Key features:
     1. Multiple roots, with dynamic root addition
@@ -256,7 +248,7 @@ class MCTS:
         self.best_trajectory = []
         
         # Caches and registries
-        self.rollout_cache: Dict[str, Dict] = {}   # deprecated
+        self.rollout_cache: Dict[str, Dict] = {}   # unused
         self.policy_cache: Dict[str, Dict] = {}    # node_key → {candidate_actions, should_ask}
         self.state_qa_registry: Dict[str, Tuple[str, str, List[str]]] = {}  # global QA registry (state_key -> QA)
         self.planning_registry: Dict[str, Dict] = {}  # planning cache (plan_key -> plan_result)
@@ -1551,7 +1543,7 @@ class MCTS:
             return reward
         
         trajectory = []
-        # ask_marks is deprecated - QA is now generated on the fly, no marks needed
+        # QA is generated on the fly at ASK steps
         
         step = 0
         max_steps = self.config.max_depth
@@ -1598,7 +1590,6 @@ class MCTS:
                         candidate_actions = []
                 
                 # Policy decision: get candidate actions (pre-filtered)
-                # ask_nodes is deprecated; the policy does not need ASK marks (QA is generated on the fly)
                 if dialogue_action_str is None:
                     combined_feedback = error_feedback
                     if event_cap_feedback:
@@ -2029,14 +2020,6 @@ class MCTS:
                 'judge': 0.0,
             }
             print("  No dialogue generated, reward=0")
-        
-        # Cache the result (disabled)
-        # self.rollout_cache[cache_key] = {
-        #     'reward': reward,
-        #     'final_state': state,
-        #     'trajectory': trajectory
-        # }
-        
         
         return reward
     
@@ -2954,23 +2937,6 @@ Create a comprehensive plan for the upcoming dialogue that will:
                 print(f"    - Updating {node_name}: Visits={node.visits}, AvgReward={node.total_reward/node.visits:.4f}")
     
     
-    # DEPRECATED: the methods below are obsolete under the DAG structure
-    # def _get_path_from_root(self, node: MCTSNode) -> List[MCTSNode]:
-    #     """Get the path from the root to the current node - deprecated; paths are not unique in a DAG"""
-    #     path = []
-    #     current = node
-    #     while current is not None:
-    #         path.append(current)
-    #         current = current.parents[0] if current.parents else None
-    #     return list(reversed(path))
-    # 
-    # def _get_root_of_node(self, node: MCTSNode) -> MCTSNode:
-    #     """Get the root of a node - deprecated; a node can have several roots in a DAG"""
-    #     current = node
-    #     while current.parents:
-    #         current = current.parents[0]
-    #     return current
-    
     def _get_node_key(self, state: ExplorationState) -> str:
         """
         Search-node identifier = (entity, event).
@@ -3007,7 +2973,7 @@ Create a comprehensive plan for the upcoming dialogue that will:
         return f"{state.current_node.entity}_{state.current_node.event_id}_{dialogue_hash}_{path_hash}"
     
     def _get_rollout_cache_key(self, full_path: List[MCTSNode], is_from_root: bool) -> str:
-        """Build the rollout cache key (deprecated, structure kept)."""
+        """Build the rollout cache key (unused)."""
         path_str = "|".join([
             f"{n.state.current_node.entity}_{n.state.current_node.event_id}"
             for n in full_path
@@ -3074,5 +3040,4 @@ import math
 
 
 if __name__ == "__main__":
-    print("MCTS Tree V2 - Refactored Version")
-    print("Run tests in test_mcts_v2.py")
+    print("MCTS dialogue search module; run run_mcts_main.py or construction/run_construction.py.")
