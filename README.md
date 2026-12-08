@@ -4,7 +4,7 @@
 
 Junhao Chen<sup>1</sup>, Bowen Wang<sup>1,&dagger;</sup>, Zhiqian Yang<sup>1</sup>, Yupei Guo<sup>1</sup>, Misato Naito<sup>2</sup>, Ken Miyamoto<sup>2</sup>, Shotaro Miwa<sup>3</sup>, Yuta Nakashima<sup>1</sup>
 
-<sup>1</sup>Osaka University &nbsp; <sup>2</sup>Mitsubishi Electric Corporation &nbsp; <sup>3</sup>AIST &nbsp; <sup>&dagger;</sup>Corresponding author
+<sup>1</sup>The University of Osaka &nbsp; <sup>2</sup>Mitsubishi Electric Corporation &nbsp; <sup>3</sup>AIST &nbsp; <sup>&dagger;</sup>Corresponding author
 
 <a href="https://arxiv.org/abs/XXXX.XXXXX"><img src="https://img.shields.io/badge/arXiv-XXXX.XXXXX-b31b1b.svg" alt="arXiv"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/code-MIT-blue.svg" alt="Code license"></a>
