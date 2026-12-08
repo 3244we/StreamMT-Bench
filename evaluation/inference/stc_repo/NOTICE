@@ -1,0 +1,5 @@
+The `stc` package in this directory is derived from STC ("Accelerating Streaming Video LLMs
+via Hierarchical Token Compression", https://github.com/lern-to-write/STC), released under
+the Apache License 2.0. It contains additional integrations written for StreamMT-Bench
+(stc/integrations/qwen35_vl.py: the Qwen3.5/3.8 vision-encoder STC-Cacher and STC-Pruner
+used by the STC-ReKV runners). See evaluation/third_party/README.md for provenance.

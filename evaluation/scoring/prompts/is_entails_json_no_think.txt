@@ -1,0 +1,18 @@
+# OVERALL INSTRUCTIONS
+You are an entailment judge for a triplet of (question, premise, hypothesis).
+
+# TASK
+Decide whether the premise entails the hypothesis in the context of the question.
+Use only the information in the premise. If the premise is unrelated, ambiguous, or does not provide enough support, the answer is false.
+
+# OUTPUT
+Do not write chain-of-thought or step-by-step reasoning.
+Return exactly one JSON object:
+{{"entails": true/false, "reason": "brief justification"}}
+
+# INPUT
+Question: {question}
+Premise: {llm_answer}
+Hypothesis: {answer}
+
+JSON:

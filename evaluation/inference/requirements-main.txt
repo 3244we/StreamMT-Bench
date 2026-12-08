@@ -1,0 +1,27 @@
+# Main environment (Qwen3.5-9B, Qwen3.8-27B, VST-7B; base for Gemma 4). Python 3.10.
+# Pinned versions of the evaluation environment.
+torch==2.10.0          # CUDA 12.8 build (+cu128)
+torchvision==0.25.0
+torchaudio==2.10.0
+transformers==5.7.0    # Qwen3.5/3.8 and VST
+huggingface_hub==1.13.0
+tokenizers==0.22.2
+safetensors==0.7.0
+accelerate==1.11.0
+numpy==1.26.4
+qwen-vl-utils==0.0.14
+decord==0.6.0
+av==16.1.0
+opencv-python==4.12.0.88
+librosa==0.11.0
+soundfile==0.13.1
+einops==0.8.2
+scikit-learn==1.7.2
+scipy==1.15.3
+matplotlib==3.10.8
+pandas==2.3.3
+pillow==12.0.0
+tqdm
+imageio-ffmpeg         # only if no system ffmpeg is on PATH (audio-clip extraction)
+# Optional: faiss-cpu (the langchain shim falls back to an exact NumPy L2 index).
+# Do NOT install flash-attn: the runners use the default (SDPA) attention.

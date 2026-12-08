@@ -1,0 +1,22 @@
+# StreamMT-Bench construction pipeline
+# Tested with Python 3.11, CUDA 12.8 and the versions below.
+# System dependency: ffmpeg (used by Whisper to decode audio).
+
+torch>=2.6            # tested: 2.9.1
+torchvision           # tested: 0.24.1
+transformers>=5.2.0   # Qwen3.5 (Qwen3_5ForConditionalGeneration); tested: 5.2.0
+accelerate>=1.0       # device_map="auto"; tested: 1.11.0
+safetensors
+openai-whisper==20250625
+opencv-python         # tested: 4.12.0.88
+numpy
+pillow
+tqdm
+
+# Optional: fast kernels for Qwen3.5's linear-attention layers (strongly
+# recommended for speed; transformers falls back to a slow torch path otherwise)
+# flash-linear-attention==0.4.1
+# causal-conv1d==1.6.1
+
+# Optional: API backends for MCTS (--llm-type openai)
+# openai>=1.0

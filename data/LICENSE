@@ -1,0 +1,7 @@
+The StreamMT-Bench annotations in this directory (dialogues, question timestamps, reference
+answers, reference atomic facts and the video manifest) are licensed under the Creative Commons
+Attribution-NonCommercial 4.0 International License (CC BY-NC 4.0):
+https://creativecommons.org/licenses/by-nc/4.0/
+
+The source videos are NOT included and are NOT covered by this license. Each video remains subject
+to the license and terms of use of its source dataset; see DATASETS.md in the repository root.

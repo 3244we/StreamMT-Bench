@@ -1,0 +1,9 @@
+# Gemma 4 (google/gemma-4-12B-it) runs in the main environment with a newer transformers
+# placed in front of it on PYTHONPATH. Install it into a separate target directory, e.g.
+#   pip install --no-deps --target /path/to/gemma_overlay -r requirements-gemma-overlay.txt
+#   export STREAMMT_EXTRA_PYTHONPATH_GEMMA=/path/to/gemma_overlay
+# (or create a copy of the main environment with these versions and set STREAMMT_PYTHON_GEMMA).
+transformers==5.13.1
+huggingface_hub==1.23.0
+tokenizers==0.22.2
+safetensors==0.8.0

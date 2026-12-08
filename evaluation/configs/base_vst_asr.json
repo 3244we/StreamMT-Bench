@@ -1,0 +1,44 @@
+{
+  "experiment": "base_vst_asr",
+  "framework": "VST",
+  "model_label": "VST-7B visual + ASR",
+  "setting": "total evidence 4096 (ASR cap 384) self+ctxmgr; streaming-thinking",
+  "runner": "vst",
+  "env_profile": "qwen",
+  "dataset_split": "main",
+  "expected_dialogues": 817,
+  "expected_turns": 3286,
+  "model_parallel": false,
+  "recommended_gpus": 1,
+  "models": {
+    "main": "Catalan258/VST-7B"
+  },
+  "args": {
+    "dataset": "{dataset}",
+    "output_dir": "{output_dir}",
+    "resume": true,
+    "limit": null,
+    "budget": 4096,
+    "thought_memory_tokens": 1024,
+    "asr_max_tokens": 384,
+    "thought_max_new_tokens": 256,
+    "max_new_tokens": 2048,
+    "fps": 2.0,
+    "model_path": "{models.main}",
+    "video_root": "{video_root}",
+    "video_map": "{video_map}",
+    "precomputed_asr_dir": "{asr_dir}",
+    "device": "cuda:0",
+    "disable_flash_attn": true
+  },
+  "env": {
+    "HF_STRICT_LOCAL_SNAPSHOT": "0",
+    "TOKENIZERS_PARALLELISM": "false",
+    "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
+    "STREAMCHAT_DISABLE_UNCERTAIN_INSTRUCTION": "1",
+    "STREAMCHAT_ANSWER_MAX_NEW_TOKENS": "2048",
+    "STREAMCHAT_EQUAL_SAMPLE_MEMORY_MAX_TOKENS": "4096",
+    "STREAMCHAT_EQUAL_SAMPLE_OMNI_MEMORY_MODE": "raw_prompt",
+    "STREAMCHAT_QWEN35_FRAME_BATCH": "16"
+  }
+}

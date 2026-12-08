@@ -1,0 +1,92 @@
+# OVERALL INSTRUCTIONS  
+You are an expert in understanding logical relationships. This is a Semantic Content Unit (SCU) extraction task. Given a pair of Question and Answer, your goal is to create a list of self-contained and concise claims. Each claim should be able to stand alone and be independent of other claims. Your claims should encompass all the information present in the answer.
+
+# TASK INSTRUCTIONS  
+- List of Possible Causes: For scenarios involving multiple entities like red flags, vaccines, symptoms, etc., generate separate claims for each entity. This increases the number of claims.  
+- OR Claims: When entities are presented in an "OR" context, treat them as distinct claims.  
+- IF Claims: When an "if statement" is present, preserve the "if statement" context while creating the claim.  
+- XOR Claims: When entities have an XOR logical relationship (e.g., treatment options), create separate claims for each option.
+- Try your best to list all the information. Do not miss any information.
+- Instead of summarizing the original answer, break it down.
+
+# EXAMPLE CLAIM FORMAT  
+- List Format: "Possible cause for [CONDITION] in [DEMOGRAPHIC] can be [ENTITY]."  
+- OR Format: "Possible causes include: [ENTITY X], [ENTITY Y], and [ENTITY Z]."  
+- OR Format: "The [CONTEXT] of treatments such as [TREATMENT X], [TREATMENT Y], and [TREATMENT Z], is not well established."  
+- IF Format: "[CONTEXT], please seek medical attention if [CONDITIONS]."  
+- XOR Format: "Either take [TREATMENT X] or [TREATMENT Y], but not both."
+
+——
+
+# TASK EXAMPLE  
+Question: I am a 33-year-old female with right lower abdominal pain, what could it be?  
+Answer: Possible causes for right lower abdominal pain in a young female are Appendicitis, Inflammatory bowel disease, Diverticulitis, Kidney stone, urinary tract infection, Ovarian cyst or torsion, Ectopic pregnancy, Pelvic inflammatory disease, endometriosis. Please seek medical attention if the pain is sudden and severe, does not go away, or gets worse, is accompanied by fever, nausea and vomiting, or if you have noticed blood in urine or in stool.  
+Claims:  
+[  
+Possible cause for right lower abdominal pain in a young female: Appendicitis,  
+Possible cause for right lower abdominal pain in a young female: Ovarian cyst or torsion,  
+Possible cause for right lower abdominal pain in a young female: Ectopic pregnancy,  
+Possible cause for right lower abdominal pain in a young female: Pelvic inflammatory disease,  
+Possible cause for right lower abdominal pain in a young female: Kidney stone,  
+Possible cause for right lower abdominal pain in a young female: Urinary tract infection,  
+Possible cause for right lower abdominal pain in a young female: Diverticulitis,  
+Possible cause for right lower abdominal pain in a young female: Inflammatory bowel disease,  
+Possible cause for right lower abdominal pain in a young female: Endometriosis,  
+Please seek medical attention if the pain is sudden and severe,  
+Please seek medical attention if the pain is accompanied by fever,  
+Please seek medical attention if the pain is accompanied by nausea and vomiting,  
+Please seek medical attention if the pain is accompanied by blood in urine,  
+Please seek medical attention if the pain is accompanied by blood in stool,  
+Possible cause for right lower abdominal pain in a young female: Emotional stress  
+]
+
+# TASK EXAMPLE  
+Question: So what does the non reactive mean for the hep a igm  
+Answer: Hep A IgM refers to a specific type of antibody called Immunoglobulin M (IgM) against the virus hepatitis A. When infected with hepatitis A, these antibodies are detectable at symptom onset and remain detectable for approximately three to six months. These antibodies might also be detectable in the first month after hepatitis A vaccination. A negative or non-reactive result means no IgM antibodies against hepatitis A found in your serum, meaning the absence of an acute or recent hepatitis A virus infection.  
+Claims:  
+[  
+A negative or non-reactive result means that there were no IgM antibodies against hepatitis A found in your serum,  
+The absence of IgM antibodies against hepatitis A in your serum indicates the absence of an acute or recent hepatitis A virus infection,  
+Hep A IgM refers to a specific type of antibodies called Immunoglobulin M (IgM) against the virus hepatitis A,  
+These antibodies might also be detectable in the first month after hepatitis A vaccination,  
+These antibodies remain detectable for approximately three to six months after infection,  
+When infected with hepatitis A, these antibodies are detectable at the time of symptom onset  
+]
+
+# TASK EXAMPLE  
+Question: What medications are contraindicated for a pregnant woman with ulcerative colitis?  
+Answer: methotrexate (Otrexup, Rasuvo, RediTrex) and thalidomide (Contergan, Thalomid) are both considered contraindicated for treatment of UC in pregnancy. Possible treatment for UC during pregnancy include low-risk drugs such as aminosalicylates (sulfasalazine and mesalamine), immunomodulators (azathioprine, cyclosporine A, 6-mercaptopurine) and corticosteroids. Biological agents such as Infliximab, Adalimumab, Vedolizumab and Ustekinumab are generally avoided during pregnancy as their safety in pregnancy is not well established yet.  
+Claims:  
+[  
+Methotrexate (Otrexup, Rasuvo, RediTrex) is contraindicated for treatment of ulcerative colitis in pregnancy,  
+Thalidomide (Contergan, Thalomid) is contraindicated for treatment of ulcerative colitis in pregnancy,  
+Aminosalicylates (sulfasalazine and mesalamine) are considered low-risk drugs for treatment of ulcerative colitis during pregnancy,  
+Immunomodulators (azathioprine, cyclosporine A, 6-mercaptopurine) are considered low-risk drugs for treatment of ulcerative colitis during pregnancy,  
+Corticosteroids are considered low-risk drugs for treatment of ulcerative colitis during pregnancy,  
+Treatment for ulcerative colitis during pregnancy with biological agents such as Adalimumab is generally avoided during pregnancy as their safety in pregnancy is not well established yet,  
+Treatment for ulcerative colitis during pregnancy with biological agents such as Vedolizumab is generally avoided during pregnancy as their safety in pregnancy is not well established yet,  
+Treatment for ulcerative colitis during pregnancy with biological agents such as Infliximab is generally avoided during pregnancy as their safety in pregnancy is not well established yet,  
+Treatment for ulcerative colitis during pregnancy with biological agents such as Ustekinumab is generally avoided during pregnancy as their safety in pregnancy is not well established yet  
+]
+
+Question: What is the most safe amount of Advil to take at one time 
+Answer: The safe amount of Advil (ibuprofen) to take at one time depends on various factors, including your age, weight, and overall health condition. Here are general guidelines for adults:\n\n- **Standard Dosage**: The typical adult dose for pain relief is 200 mg to 400 mg every 4 to 6 hours as needed.\n- **Maximum Daily Dose**: The maximum daily dose for adults is usually 1200 mg to 3200 mg, depending on the formulation and the manufacturer's recommendations. However, it's important to stay within the lower end of this range unless specifically advised otherwise by a healthcare provider.\n\nFor example:\n- For mild to moderate pain, you might start with 200 mg every 4 to 6 hours.\n- For more severe pain, you might take 400 mg every 4 to 6 hours.\n\nIt's crucial to follow the specific instructions on the package or those provided by your healthcare provider. Overuse can lead to serious side effects, including stomach ulcers, bleeding, and kidney problems.\n\nIf you have any underlying health conditions or are taking other medications, it's best to consult with a healthcare provider to determine the safest dosage for you. Always read the label and follow the recommended dosages carefully.
+Claims:  
+[
+The safe amount of Advil (ibuprofen) to take at one time depends on various factors, including your age, weight, and overall health condition.
+The safe amount of Advil (ibuprofen) to take at one time for an adult typically ranges from 200 mg to 400 mg,
+Adults should take the standard dosage of Advil every 4 to 6 hours as needed for pain relief,
+The maximum daily dose of Advil for adults usually ranges from 1200 mg to 3200 mg, depending on the formulation and manufacturer's recommendations,
+It's important to stay within the lower end of ranges from 1200 mg to 3200 mg unless specifically advised otherwise by a healthcare provider,
+For mild to moderate pain, the initial dosage of Advil for adults is 200 mg every 4 to 6 hours,
+For more severe pain, the dosage of Advil for adults can be increased to 400 mg every 4 to 6 hours,
+Overuse of Advil can lead to serious side effects such as stomach ulcers, bleeding, and kidney problems,
+It is crucial to follow the specific instructions on the package or those provided by a healthcare provider when taking Advil,
+Consulting a healthcare provider is advisable if you have underlying health conditions or are taking other medications before determining the safest dosage of Advil,
+Always read the label and follow the recommended dosages carefully when taking Advil.
+]
+
+# YOUR TASK
+Question: {question}  
+Answer: {answer}  
+Claims:

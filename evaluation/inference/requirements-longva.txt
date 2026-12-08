@@ -1,0 +1,19 @@
+# LongVA environment for LongVA-7B-DPO (StreamChat, base_streamchat_longva). Python 3.10.
+# LongVA's Qwen2 implementation requires transformers 4.x (4.37.2; no rope_parameters support).
+torch==2.3.1           # CUDA 12.1 build (+cu121)
+torchvision==0.18.1
+torchaudio==2.3.1
+transformers==4.37.2
+tokenizers==0.15.2
+huggingface_hub==0.23.2
+accelerate==0.21.0
+numpy==1.26.0
+decord==0.6.0
+av==12.2.0
+opencv-python==4.10.0.84
+einops==0.6.1
+timm==0.6.13
+scikit-learn==1.2.2
+matplotlib==3.9.0
+pillow==10.3.0
+tqdm

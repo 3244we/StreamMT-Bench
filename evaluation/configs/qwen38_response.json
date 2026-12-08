@@ -1,0 +1,52 @@
+{
+  "experiment": "qwen38_response",
+  "framework": "Response-G1",
+  "model_label": "Qwen3.8-27B ASR",
+  "setting": "4096 self+ctxmgr",
+  "runner": "response_g1",
+  "env_profile": "qwen",
+  "dataset_split": "main",
+  "expected_dialogues": 817,
+  "expected_turns": 3286,
+  "model_parallel": true,
+  "recommended_gpus": 2,
+  "models": {
+    "main": "Qwen/Qwen3.8-27B"
+  },
+  "args": {
+    "backend": "qwen35_asr",
+    "model_path": "{models.main}",
+    "video_root": "{video_root}",
+    "video_map": "{video_map}",
+    "precomputed_asr_dir": "{asr_dir}",
+    "cache_dir": "{cache_dir}",
+    "dialogue_context_mode": "self",
+    "dialogue_context_manager": "selective",
+    "dialogue_context_manager_max_new_tokens": 512,
+    "dialogue_context_manager_max_chars": 1200,
+    "answer_frames": 14,
+    "frame_pixels": 200704,
+    "asr_max_tokens": 384,
+    "speech_window_sec": 6.0,
+    "max_new_tokens": 2048,
+    "temperature": 0.0,
+    "top_p": null,
+    "dataset": "{dataset}",
+    "output_root": "{output_root}",
+    "run_name": "{run_name}",
+    "resume": true,
+    "dry_run": false,
+    "limit": null,
+    "gpus": null
+  },
+  "env": {
+    "HF_STRICT_LOCAL_SNAPSHOT": "0",
+    "TOKENIZERS_PARALLELISM": "false",
+    "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
+    "STREAMCHAT_DISABLE_UNCERTAIN_INSTRUCTION": "1",
+    "STREAMCHAT_ANSWER_MAX_NEW_TOKENS": "2048",
+    "STREAMCHAT_EQUAL_SAMPLE_MEMORY_MAX_TOKENS": "4096",
+    "STREAMCHAT_EQUAL_SAMPLE_OMNI_MEMORY_MODE": "raw_prompt",
+    "STREAMCHAT_QWEN35_FRAME_BATCH": "16"
+  }
+}
