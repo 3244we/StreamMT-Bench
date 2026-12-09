@@ -6,7 +6,7 @@ Junhao Chen<sup>1</sup>, Bowen Wang<sup>1,&dagger;</sup>, Zhiqian Yang<sup>1</su
 
 <sup>1</sup>The University of Osaka &nbsp; <sup>2</sup>Mitsubishi Electric Corporation &nbsp; <sup>3</sup>AIST &nbsp; <sup>&dagger;</sup>Corresponding author
 
-<a href="https://arxiv.org/abs/XXXX.XXXXX"><img src="https://img.shields.io/badge/arXiv-XXXX.XXXXX-b31b1b.svg" alt="arXiv"></a>
+<a href="https://arxiv.org/abs/2612.12526"><img src="https://img.shields.io/badge/arXiv-2612.12526-b31b1b.svg" alt="arXiv"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/code-MIT-blue.svg" alt="Code license"></a>
 <a href="data/LICENSE"><img src="https://img.shields.io/badge/annotations-CC%20BY--NC%204.0-lightgrey.svg" alt="Data license"></a>
 
@@ -195,7 +195,7 @@ releasing their work.
 @article{chen2026streammtbench,
   title   = {StreamMT-Bench: Benchmarking Multi-Turn Multimodal Dialogue over Long-Horizon Video Streams},
   author  = {Chen, Junhao and Wang, Bowen and Yang, Zhiqian and Guo, Yupei and Naito, Misato and Miyamoto, Ken and Miwa, Shotaro and Nakashima, Yuta},
-  journal = {arXiv preprint arXiv:XXXX.XXXXX},
+  journal = {arXiv preprint arXiv:2612.12526},
   year    = {2026}
 }
 ```
